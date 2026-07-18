@@ -21,7 +21,7 @@ async function sendMessage() {
 
     
     
-    let response = await fetch("http://127.0.0.1:5000/chat", {
+    let response = await fetch("https://tabassum-aichatbot-backend.onrender.com/chat", {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
@@ -59,8 +59,7 @@ document.getElementById("userInput").addEventListener("keypress", function(event
 
 async function clearChat(){
 
-    let response = await fetch(
-        "http://127.0.0.1:5000/clear/tabassum",
+    let response = await fetch("https://tabassum-aichatbot-backend.onrender.com/clear/${userId}",
         {
             method: "DELETE"
         }

@@ -6,9 +6,7 @@ import json
 import os
 import sqlite3
 
-@app.route("/")
-def home():
-    return "AI Chatbot Backend running!"
+
 
 def init_db():
 
@@ -47,11 +45,12 @@ client = OpenAI(
     api_key = api_key
 )
 
+@app.route("/")
+def home():
+    return "AI Chatbot Backend running!"
+
 
 @app.route("/chat", methods=["POST"])
-
-
-
 def chat():
     user_id = request.json["userId"]
     user_message = request.json["message"]

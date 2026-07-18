@@ -78,11 +78,13 @@ def chat():
         Answer clearly and concisely.
         """
     }
-
-    response = client.chat.completions.create(
-        model="openai/gpt-3.5-turbo",
-        messages=[system_prompt] + user_history
-    )
+    try:
+        response = client.chat.completions.create(
+            model="openai/gpt-3.5-turbo",
+            messages=[system_prompt] + user_history
+        )
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
 
     bot_reply = response.choices[0].message.content
 

@@ -36,7 +36,7 @@ app = Flask(__name__)
 
 CORS(app)
 
-load_dotenv(dotenv_path="key.env")
+load_dotenv()
 
 
 api_key = os.getenv("OPENROUTER_API_KEY")
